@@ -1,0 +1,78 @@
+Create a complete Python Flask Information Security project with a professional interface for presentation.
+
+Project requirements:
+
+1. Build a secure login system with interface (GUI)
+
+* Login page with Username + Password
+* Clean professional dashboard interface
+* Role-Based Access Control (Admin / Employee)
+
+2. Apply security features:
+
+* Password Hashing using generate_password_hash and check_password_hash
+* Input Validation to prevent invalid input / SQL Injection / XSS
+* Account Lock after 3 failed login attempts
+* Security Logging for login attempts and suspicious actions
+* Basic Encryption using Fernet or AES
+* Session protection using Flask secret key
+
+3. Create anomaly detection using Isolation Forest
+
+* Detect normal and suspicious users based on:
+  DownloadSize
+  FailedAttempts
+
+4. Replace prediction values:
+
+* instead of -1 show:
+  🟥 Suspicious (Red)
+
+* instead of 1 show:
+  🟩 Normal (Green)
+
+These results must appear clearly inside the dashboard interface.
+
+5. Create scenario for 5 users only:
+
+* Aseel (Admin) → Normal
+* Jana → Suspicious because of high DownloadSize and many failed attempts
+* Heba → Normal
+* Lina → wrong password 3 times → Account Locked
+* Afnan → Normal
+
+6. Dashboard behavior:
+
+* Admin sees all users
+* Employee sees only their own data
+
+7. Required interface pages:
+
+* Login Page
+* Security Dashboard
+* Status table with colors
+* Account Locked message if needed
+
+8. Presentation demo:
+   The system must support a simple live demo under 5 minutes showing:
+
+* Normal behavior
+* Suspicious behavior
+* Account lock
+* Admin access
+* Employee access
+
+9. Dataset:
+   Include user activity table with:
+   User
+   Activity
+   FailedAttempts
+   DownloadSize
+   Status
+
+10. Report support:
+    The interfaces must be suitable for screenshots in the final report, and each interface should be easy to explain in 1–2 lines.
+
+The code must be fully in English only.
+No Arabic inside code.
+The project should be ready for Replit and direct execution.
