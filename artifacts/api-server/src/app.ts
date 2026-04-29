@@ -9,7 +9,18 @@ if (!process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET environment variable is required");
 }
 
+// Replit serves traffic over HTTPS via its reverse proxy.
+// When REPLIT_DOMAINS is set we are inside the Replit environment (dev or prod)
+// and need secure, cross-site cookies so the browser accepts them.
+const behindHttpsProxy =
+  !!process.env.REPLIT_DOMAINS || process.env.NODE_ENV === "production";
+
 const app: Express = express();
+
+// Trust the Replit reverse proxy so Express sees the real protocol / IP.
+if (behindHttpsProxy) {
+  app.set("trust proxy", 1);
+}
 
 app.use(
   pinoHttp({
@@ -47,10 +58,13 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: {
-      secure: process.env.NODE_ENV === "production",
+      // SameSite=None + Secure=true is required for cookies to work inside
+      // Replit's HTTPS iframe preview and in the deployed app.
+      // For plain local HTTP dev (no REPLIT_DOMAINS), fall back to Lax.
+      secure: behindHttpsProxy,
       httpOnly: true,
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      sameSite: behindHttpsProxy ? "none" : "lax",
     },
   }),
 );
