@@ -63,11 +63,12 @@ export default function LoginPage() {
           }
         },
         onError: (error: any) => {
-          const resError = error?.error || "Invalid credentials";
-          setErrorMsg(resError);
-          if (resError.toLowerCase().includes("locked") || resError.toLowerCase().includes("too many")) {
+          const errorCode: string = error?.data?.error ?? "";
+          const errorMessage: string = error?.data?.message ?? "Invalid username or password";
+          if (errorCode === "AccountLocked" || errorMessage.toLowerCase().includes("locked")) {
             setIsLocked(true);
           } else {
+            setErrorMsg(errorMessage);
             setFailedAttempts(prev => prev + 1);
           }
         },
